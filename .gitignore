@@ -1,0 +1,17 @@
+# DB + du lieu sinh ra (tao lai bang python src/build_db.py)
+bank.duckdb
+data/*.csv
+
+# local agent/editor state
+.ai/
+.env
+.env.*
+.venv/
+venv/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.log
