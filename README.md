@@ -3,6 +3,7 @@
 ![SQL](https://img.shields.io/badge/SQL-operation%20coverage-blue)
 ![DuckDB](https://img.shields.io/badge/DuckDB-local%20analytics-yellow)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
+[![CI](https://github.com/dafiiscoding/skill-sql/actions/workflows/ci.yml/badge.svg)](https://github.com/dafiiscoding/skill-sql/actions/workflows/ci.yml)
 
 Mini banking analytics project that demonstrates practical SQL coverage across
 two engines: DuckDB for local analytical SQL and PostgreSQL 16 for server-style

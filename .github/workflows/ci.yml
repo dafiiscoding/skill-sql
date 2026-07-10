@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  duckdb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install duckdb
+
+      - name: DuckDB showcase
+        run: |
+          python -m py_compile src/build_db.py src/run_showcase.py
+          python src/build_db.py
+          python src/run_showcase.py
+
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start PostgreSQL
+        run: docker compose -f postgres/docker-compose.yml up -d
+
+      - name: PostgreSQL showcase via Dockerized Python client
+        run: |
+          docker run --rm --network postgres_default -v "${{ github.workspace }}:/work" -w /work \
+            -e PG_DSN="host=skill_sql_pg port=5432 dbname=bank user=demo password=demo" \
+            python:3.12-slim bash -lc "pip install --quiet 'psycopg[binary]' && python -m py_compile src/build_pg.py src/run_showcase_pg.py && python src/build_pg.py && python src/run_showcase_pg.py"
+
+      - name: Stop PostgreSQL
+        if: always()
+        run: docker compose -f postgres/docker-compose.yml down
