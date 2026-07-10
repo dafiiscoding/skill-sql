@@ -170,3 +170,7 @@ SHOWCASE_pg.md          PostgreSQL generated output
 ## CV Pitch
 
 Built a reproducible mini-banking SQL analytics showcase covering 12 operation groups across DuckDB and PostgreSQL, including joins, recursive CTEs, window functions, pivoting, transactions, EXPLAIN, and index timing.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
