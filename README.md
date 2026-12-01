@@ -9,10 +9,6 @@ Mini banking analytics project that demonstrates practical SQL coverage across
 two engines: DuckDB for local analytical SQL and PostgreSQL 16 for server-style
 execution, indexing, and `EXPLAIN`.
 
-Suggested GitHub metadata:
-- Description: Mini-banking SQL showcase covering joins, aggregates, CTEs, windows, pivots, transactions, EXPLAIN, and indexing in DuckDB and PostgreSQL.
-- Topics: `sql`, `duckdb`, `postgresql`, `window-functions`, `analytics`
-
 ## TL;DR
 
 - Reproducible synthetic banking dataset, seed 42.
@@ -98,10 +94,13 @@ ORDER BY segment, rnk;
 
 ### Index timing: DuckDB vs PostgreSQL
 
+Query: `count(*), sum(amount) WHERE account_id = 1500`, averaged over 300 runs, before and after `CREATE INDEX` + `ANALYZE`. Values are from the saved showcase files; absolute times change by machine and run (an earlier local run gave PostgreSQL 4.25 ms → 0.53 ms), but the PostgreSQL index speedup stays above 8x.
+
+
 | Engine | No index | With index | Note |
 |---|---:|---:|---|
-| DuckDB | 0.60 ms | 0.61 ms | Columnar engine; index does not help this tiny scan meaningfully. |
-| PostgreSQL | 4.25 ms | 0.53 ms | Row-store lookup benefits from `CREATE INDEX` + `ANALYZE`. |
+| DuckDB | 4.89 ms | 4.85 ms | Columnar engine; index does not help this tiny scan meaningfully. |
+| PostgreSQL | 30.61 ms | 1.32 ms | Row-store lookup benefits from `CREATE INDEX` + `ANALYZE`. |
 
 ## Reproduce
 
@@ -112,7 +111,7 @@ python src/build_db.py
 python src/run_showcase.py
 ```
 
-Verified in this session:
+Expected output:
 
 ```text
 Built bank.duckdb
@@ -166,10 +165,6 @@ SHOWCASE_pg.md          PostgreSQL generated output
 - The benchmark is intentionally small; timing numbers demonstrate method and engine behavior, not production performance.
 - DuckDB and PostgreSQL support different SQL dialect details, so PostgreSQL uses replacements for `QUALIFY`, `PIVOT`, and date function syntax.
 - `bank.duckdb` and `data/*.csv` are generated artifacts and ignored from git; regenerate them with `python src/build_db.py`.
-
-## CV Pitch
-
-Built a reproducible mini-banking SQL analytics showcase covering 12 operation groups across DuckDB and PostgreSQL, including joins, recursive CTEs, window functions, pivoting, transactions, EXPLAIN, and index timing.
 
 ## License
 

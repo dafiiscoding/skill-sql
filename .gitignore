@@ -2,7 +2,7 @@
 bank.duckdb
 data/*.csv
 
-# local agent/editor state
+# local editor state
 .ai/
 .env
 .env.*
