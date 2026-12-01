@@ -30,6 +30,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate CSV data
+        run: |
+          pip install duckdb
+          python src/build_db.py
+
       - name: Start PostgreSQL
         run: docker compose -f postgres/docker-compose.yml up -d
 
